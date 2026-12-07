@@ -1,0 +1,16 @@
+{
+  "participants": [{ "name": "Jordan Lee" }, { "name": "Alex Kim" }],
+  "title": "Jordan Lee",
+  "messages": [
+    {
+      "sender_name": "Alex Kim",
+      "timestamp_ms": 1765072800000,
+      "content": "Are we still on for the aerial shots Thursday?"
+    },
+    {
+      "sender_name": "Jordan Lee",
+      "timestamp_ms": 1765069200000,
+      "content": "Send me the shot list when you have it."
+    }
+  ]
+}

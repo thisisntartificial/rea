@@ -1,0 +1,9 @@
+{
+  "name": "anything-md",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test convert.test.mjs",
+    "start": "node serve.mjs"
+  }
+}
