@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anything to Markdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="mark">On this device</p>
+    <h1>Anything to Markdown</h1>
+    <p class="lede">Drop a Facebook or Instagram download, a LinkedIn archive, a Messenger thread, a WhatsApp chat, a post, or a document. You get a <code>.md</code> file. The file stays in this tab.</p>
+  </header>
+
+  <main>
+    <section class="intake" aria-label="Add something to convert">
+      <label class="drop" id="drop">
+        <input id="files" type="file" multiple>
+        <span class="drop-title">Drop the export, or choose files</span>
+        <span class="drop-note">Zip, folder, JSON, CSV, HTML, Word, Excel, PowerPoint, PDF, email, RTF, or a chat log.</span>
+      </label>
+      <p class="drop-actions">
+        <button type="button" id="pick">Choose files</button>
+        <button type="button" id="folder">Choose a folder</button>
+        <button type="button" id="sample">Load a sample</button>
+      </p>
+      <label class="paste-label" for="paste">Or paste a post, a chat, or HTML</label>
+      <textarea id="paste" rows="5" placeholder="Paste a LinkedIn post, a Facebook post, an Instagram caption, or a copied chat."></textarea>
+      <button type="button" id="convert-paste">Convert paste</button>
+      <p id="status" role="status"></p>
+      <ul id="warnings"></ul>
+    </section>
+
+    <section class="library" aria-label="Converted Markdown">
+      <div class="library-bar">
+        <label for="find">Find a person or post</label>
+        <input id="find" type="search" placeholder="Jordan, a thread, a caption" autocomplete="off">
+      </div>
+      <div id="list" class="list"></div>
+      <article class="sheet" id="sheet" hidden>
+        <header class="sheet-bar">
+          <div>
+            <p id="doc-source" class="doc-source"></p>
+            <h2 id="doc-title"></h2>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" id="copy">Copy</button>
+            <button type="button" id="download">Download .md</button>
+            <button type="button" id="download-all">Download all</button>
+          </div>
+        </header>
+        <div class="views">
+          <div id="preview" class="preview"></div>
+          <pre id="source" class="source"></pre>
+        </div>
+      </article>
+      <div id="empty" class="empty">
+        <h2>Messages with someone</h2>
+        <p>Search after you drop the download. A thread becomes one Markdown file, oldest message first, times in America/Chicago.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="howto">
+    <h2>Where to get the file</h2>
+    <dl>
+      <div>
+        <dt>Messenger and Facebook</dt>
+        <dd>Accounts Center → Your information and permissions → Download your information. Choose JSON. Include Messages, and Posts if you want those. Drop the zip, then search the person’s name. Messenger threads are inside that download.</dd>
+      </div>
+      <div>
+        <dt>Instagram</dt>
+        <dd>The same Accounts Center download, as JSON, with messages and posts. Drop the zip and search the person, or open the posts file.</dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd>Settings → Data privacy → Get a copy of your data → the larger archive, including messages. Drop the zip or <code>messages.csv</code>.</dd>
+      </div>
+      <div>
+        <dt>WhatsApp</dt>
+        <dd>Open the chat, export it without media, and drop the <code>.txt</code> file.</dd>
+      </div>
+      <div>
+        <dt>A post you can see</dt>
+        <dd>Paste the text, or save the page as HTML and drop that file. This page does not log in to LinkedIn, Facebook, Instagram, or Messenger.</dd>
+      </div>
+    </dl>
+    <p class="fine">Also reads Telegram’s JSON export, Slack and Discord exports, an X archive, SMS Backup &amp; Restore XML, CSV, Word, Excel, PowerPoint, RTF, email, and PDF text. Pictures are named, not transcribed. A PDF loads a reader library from the network; the PDF itself is not uploaded.</p>
+  </section>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
